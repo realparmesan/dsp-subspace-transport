@@ -326,6 +326,9 @@ namespace SubspaceTransport
             UIDysonEditor editor = GetEditor();
             if (editor?.selection != null && editor.selection.viewDysonSphere == sphere)
             {
+                // Selected nodes, frames and shells belong to the freed sphere; the editor's selection-change
+                // handler would dereference them while refreshing its gizmos.
+                AccessTools.Method(typeof(DESelection), "ClearAllSelection")?.Invoke(editor.selection, null);
                 editor.selection.viewDysonSphere = null;
             }
 
